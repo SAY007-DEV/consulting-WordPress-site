@@ -1,0 +1,67 @@
+<?php
+namespace MascotCoreFinclix\Widgets\ServiceBlock\Skins;
+use Elementor\Widget_Base;
+use Elementor\Controls_Manager;
+use Elementor\Group_Control_Image_Size;
+use Elementor\Skin_Base as Elementor_Skin_Base;
+
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
+class Skin_Style7 extends Elementor_Skin_Base {
+
+	protected function _register_controls_actions() {
+		add_action( 'elementor/element/tm-ele-service-block/tm_general/after_section_end', [ $this, 'register_layout_controls' ] );
+	}
+
+	public function get_id() {
+		return 'skin-style7';
+	}
+
+
+	public function get_title() {
+		return __( 'Skin Style7', 'mascot-core-finclix' );
+	}
+
+
+	public function register_layout_controls( Widget_Base $widget ) {
+		$this->parent = $widget;
+	}
+
+	public function render() {
+		$settings = $this->parent->get_settings_for_display();
+
+		$direction_suffix = is_rtl() ? '.rtl' : '';
+		wp_enqueue_style( 'service-block-style7', MASCOT_CORE_FINCLIX_ASSETS_URI . '/css/shortcodes/service-block/service-block-style7' . $direction_suffix . '.css' );
+		wp_enqueue_script( 'tm-service-horizontal-tab', MASCOT_CORE_FINCLIX_ASSETS_URI . '/js/widgets/service-horizontal-tab.js', array( 'jquery' ), false, true );
+
+
+		if( $settings['animate_icon_on_hover'] ) {
+			$classes[] = 'animate-hover animate-icon-'.$settings['animate_icon_on_hover'];
+		}
+
+		//classes
+		$classes = array();
+		$settings['classes'] = $classes;
+
+		//icon classes
+		$icon_classes = array();
+		$settings['icon_classes'] = $icon_classes;
+
+		//button classes
+		$settings['btn_classes'] = mascot_core_finclix_prepare_button_classes_from_params( $settings );
+
+
+		//icon classes
+		$icon_classes = array();
+		$settings['icon_classes'] = $icon_classes;
+
+		$settings['holder_id'] = finclix_get_isotope_holder_ID('service-block');
+
+		$settings['settings'] = $settings;
+
+		//Produce HTML version by using the parameters (filename, variation, folder name, parameters, shortcode_ob_start)
+		$html = mascot_core_finclix_get_shortcode_template_part( 'service', $settings['display_type'], 'service-block/tpl', $settings, true );
+
+		echo $html;
+	}
+}

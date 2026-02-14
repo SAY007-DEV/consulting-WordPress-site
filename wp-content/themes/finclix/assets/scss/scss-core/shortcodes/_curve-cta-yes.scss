@@ -1,0 +1,40 @@
+.tm-curve-cta-yes {
+  position: relative;
+  z-index: 0;
+  &:before {
+    height: 100%;
+    width: 47%;
+    content: "";
+    background-color: transparent;
+    position: absolute;
+    -webkit-clip-path: polygon(0 0, 100% 0%, 88% 100%, 0% 100%);
+    clip-path: polygon(0 0, 100% 0%, 88% 100%, 0% 100%);
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -2;
+    background-color: var(--theme-color2);
+  }
+  &:after {
+    height: 100%;
+    width: 47%;
+    content: "";
+    background-color: transparent;
+    position: absolute;
+    -webkit-clip-path: polygon(0 0, 100% 0%, 88% 100%, 0% 100%);
+    clip-path: polygon(0 0, 100% 0%, 88% 100%, 0% 100%);
+    top: 0;
+    bottom: 0;
+    left: -7px;
+    z-index: -2;
+    background-color: var(--theme-color1);
+  }
+}
+@media only screen and (max-width: 1024px) {
+  .tm-curve-cta-yes:before,
+  .tm-curve-cta-yes:after {
+    width: 100%;
+    -webkit-clip-path: polygon(0 0, 100% 0%, 100% 100%, 0% 100%);
+            clip-path: polygon(0 0, 100% 0%, 100% 100%, 0% 100%);
+  }
+}

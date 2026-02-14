@@ -1,0 +1,99 @@
+# =========================
+# WordPress Core (optional)
+# =========================
+# Uncomment below if WordPress core is NOT tracked via Git
+# wp-admin/
+# wp-includes/
+# wp-*.php
+# index.php
+# license.txt
+# readme.html
+# xmlrpc.php
+
+# =========================
+# Sensitive Files
+# =========================
+wp-config.php
+.htaccess
+.htaccess.bk
+
+# =========================
+# Uploads (Usually Large)
+# =========================
+wp-content/uploads/
+
+# =========================
+# Cache & Backup Files
+# =========================
+wp-content/cache/
+wp-content/upgrade/
+wp-content/backups/
+wp-content/backup-*/
+wp-content/wflogs/
+
+# =========================
+# Logs
+# =========================
+*.log
+error_log
+debug.log
+
+# =========================
+# OS Generated Files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# IDE / Editor Files
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =========================
+# Composer (if used)
+# =========================
+vendor/
+composer.lock
+
+# =========================
+# Node (if used for theme)
+# =========================
+node_modules/
+dist/
+build/
+npm-debug.log*
+
+# =========================
+# Large Media Files Anywhere
+# =========================
+*.zip
+*.tar.gz
+*.rar
+*.7z
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.psd
+*.ai
+
+# =========================
+# Database Dumps
+# =========================
+*.sql
+*.sqlite
+*.bak
+
+
+# All-in-One WP Migration backups
+wp-content/ai1wm-backups/
+
+# Large export files
+*.wpress
+*.zip
+*.tar.gz
+*.sql
+wp-content/ai1wm-backups/
